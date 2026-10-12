@@ -18,7 +18,7 @@ as opposed to integrating with and connecting to a database like MySQL or
 PostgreSQL. The backend reads input from the API via command-line arguments,
 performs an operation on the indexed file, and sends output to `stdout`.
 
-#### Feature Roadmap
+#### Backend Checklist
 
 - [x] Read formatted input from CLI Args
 - [x] Basic indexed file handling
@@ -35,25 +35,25 @@ requests from the frontend and uses them to send requests to the backend,
 gets responses from the backend, formats them into JSON, and sends them back to
 the frontend.
 
-#### Feature Roadmap
-
-_**NB: Full feature checklist will be added to as the API is developed.**_
+#### API Checklist
 
 - [x] Runs on port 3000
 - [x] Spawns a child process of the backend
 - [x] Successfully reads `stdout` of the backend
-- [ ] Processes frontend requests and formats them into
-  valid requests for the backend to read
-- [x] Testing through Postman
+- [ ] Processes frontend requests and formats them into valid requests for the backend to read
+- [x] Can test endpoints through Postman
+  - [x] Receives HTTP requests
+  - [x] Can create, read, update, and delete stash records through the HTTP requests
+
 
 ### Plans for Frontend
 
 The frontend of CobStash will be a fully styled React website that interacts
 with the backend through the API.
 
-#### Feature Roadmap
+#### Frontend Checklist
 
 _**NB: Full feature checklist will be added to as the frontend is developed.**_
 
 - [ ] Fully styled with SCSS
-- [ ] Makes requests to API
+- [ ] Makes requests to API for stash records
