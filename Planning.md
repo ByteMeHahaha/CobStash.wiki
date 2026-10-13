@@ -11,9 +11,9 @@ the far future.
 
 ### Plans for Backend
 
-The basic idea (and main gimmick) for the backend is that it's actually a
-GnuCOBOL app that reads from an `ORGANIZATION INDEXED` file
-_(i.e., a file with records identified by a primary key of some sort)_
+The basic idea for the backend (and main gimmick for the project) 
+is that it's actually a GnuCOBOL app that reads from an 
+`ORGANIZATION INDEXED` file _(i.e., a file with records identified by a primary key of some sort)_
 as opposed to integrating with and connecting to a database like MySQL or
 PostgreSQL. The backend reads input from the API via command-line arguments,
 performs an operation on the indexed file, and sends output to `stdout`.
@@ -40,7 +40,9 @@ the frontend.
 - [x] Runs on port 3000
 - [x] Spawns a child process of the backend
 - [x] Successfully reads `stdout` of the backend
-- [ ] Processes frontend requests and formats them into valid requests for the backend to read
+- [x] Parses backend requests and responses into JSON
+- [x] Parses HTTP requests and responses (JSON) into backend requests
+- [x] Processes HTTP requests and formats them into valid requests for the backend to read
 - [x] Can test endpoints through Postman
   - [x] Receives HTTP requests
   - [x] Can create, read, update, and delete stash records through the HTTP requests
@@ -56,4 +58,4 @@ with the backend through the API.
 _**NB: Full feature checklist will be added to as the frontend is developed.**_
 
 - [ ] Fully styled with SCSS
-- [ ] Makes requests to API for stash records
+- [ ] Makes requests to API for stash records via HTTP
