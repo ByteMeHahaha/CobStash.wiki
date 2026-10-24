@@ -1,8 +1,6 @@
-# Backend Requests and Responses (WIP)
+# Backend Requests and Responses
 
-This page details how requests and responses are read and returned by the GnuCOBOL backend
-of this application.
-
+This page details how requests and responses are read and returned by CobStash's COBOL backend.
 ## Requests
 
 ### How Requests are Received
@@ -24,10 +22,14 @@ A backend request must have 2 parts if the request type is `READ` or `DEL`:
 
 If the request type is `UPD` or `ADD`, the following parts must also be specified:
 
-3. Stash title (e.g., `Bash`)
-4. Stash description (e.g., `Default scripting language for Unix-like systems`)
+3. Stash title with a max length of 100 characters (e.g., `Bash`)
+4. Stash description with a max length of 100 characters (e.g., `Default scripting language for Unix-like systems`)
 
 Each part is delimited by a pipe character (`|`). 
+
+> _**NOTE:**_ If the data contains pipe characters,
+> this may cause undefined behaviour. There is currently no option to change the default
+> delimiter.
 
 A full request would be as follows if directly running the backend through the command-line:
 
@@ -42,4 +44,17 @@ A full request would be as follows if directly running the backend through the c
 The backend returns responses to the API via `stdout`. The API reads the backend's responses
 through `stdout`.
 
-(WIP)
+### Response Format
+
+| Request Type    | Success? | Response Format                  |
+|-----------------|----------|----------------------------------|
+| `ADD` or `DEL`  | Yes      | `OK\|{stashId}`                  |
+| `READ` or `UPD` | Yes      | `OK\|{stashId}\|{title}\|{desc}` |
+| Any             | No       | `ERR\|{errorMsg}`                |
+
+For example, if the request was `READ|1` _(output dependent on the actual record_
+_at runtime)_:
+
+```
+OK|1|Bash|Default scripting language for Unix-like systems
+```
