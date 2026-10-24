@@ -59,3 +59,9 @@ _**NB: Full feature checklist will be added to as the frontend is developed.**_
 
 - [ ] Fully styled with SCSS
 - [ ] Makes requests to API for stash records via HTTP
+
+### Other Plans
+
+- [ ] Full integration with Docker
+  - [ ] Runs with `docker compose`
+- [ ] Extensive CI/CD testing
